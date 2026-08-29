@@ -21,3 +21,6 @@ docs/**
 # AI conversation artifacts
 context/**
 AI_CHANGELOG.md
+
+# Harness agent worktrees (transient runtime artifacts)
+worktrees/
