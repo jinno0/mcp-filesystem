@@ -17,6 +17,9 @@ docker/.env
 .aider*
 CLAUDE.md
 docs/**
+# tas-autopilot repo-standard: canonical readiness entrypoints must stay committable
+!docs/GOAL.md
+!docs/MILESTONES.md
 
 # AI conversation artifacts
 context/**
