@@ -20,6 +20,8 @@ docs/**
 # tas-autopilot repo-standard: canonical readiness entrypoints must stay committable
 !docs/GOAL.md
 !docs/MILESTONES.md
+!docs/PLAN.md
+!docs/DOT.md
 
 # AI conversation artifacts
 context/**

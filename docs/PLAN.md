@@ -1,0 +1,57 @@
+# mcp-filesystem — 長期方針の見直し
+
+<!-- BEGIN: GENERATED -->
+
+計画確認日: 2026-12-11。基準: jinno0/mcp-filesystem @ 707c0679033451d54e8e2c3491ff2fdfaa41d8cd。
+文書の役割: 目的は [README.md](../README.md) と [GOAL.md](GOAL.md)、実行ループは [LOOP.md](../LOOP.md)、運用規約は [AGENTS.md](../AGENTS.md)。本書は長期計画ノード（Plan ID）の正本。
+
+## 目的と変更してはいけない条件
+
+- 目的: MCP Filesystem Server の継続的な品質維持・改善（README.md および GOAL.md の Active Goal）。
+- 最終的な成果と判定範囲: LOOP.md の自律改善ループを健全に回し、`make test` の緑を維持しながら候補順に最小の改善を積み上げる。
+- 保護制約・資源・権限: LOOP.md の候補順・最小変更・禁止事項（deploy・リリース・対外送信は実行禁止）、AGENTS.md の検証・commit 規約。権限の追加は行わない。
+- 他担当/外部システムとの責務境界: TAS harness が dispatch・worktree 管理・push 後の PR 着地を担う。事業ゴール/活動の選択は上流の正本（BGE/Task Packet）が所有し、本書は再選択・変更しない。
+
+## 事業ゴールと計画IDの対応
+
+|Plan ID|Business ID|Goal ID@Revision|Business Activity ID|許可済みTask/Receipt Ref|対象範囲|計画ノード|
+|---|---|---|---|---|---|---|
+|PLAN-001-loop-health|none（Task Packetに許可済み事業参照なし。リポ目的へ接続）|none（同上）|none（同上）|OI-20261211-169（dot-milestone-loop適用指示）|`mcp_filesystem/` `tests/` `Makefile` `LOOP.md` `docs/`|現行実行波: [MILESTONES.md](MILESTONES.md) MS-001-verified-baseline|
+
+IDはTask Packetまたは許可された事業正本の値だけを記す。共有できないIDはtracked fileへ出さず、private task/run metadataだけに保持する。事業参照がない計画は `none` と理由を記し、リポの既存目的に接続する。
+Plan IDはリポ内で一意に発行し、文言・commit・再試行で変更しない。同じ目的・事業参照の既存IDがあれば再利用する。
+この表のID列が計画キー（`repository ID + Business ID + Goal ID@Revision + Business Activity ID + Plan ID`）。未提供の事業IDはキーに入れない。別台帳や内容hashは作らない。HEAD、日付、説明文、Work状態はキーに含めない。
+当該計画を再評価する条件: 上流ID/revision/承認状態の変化、所有者による目的・制約変更、Work受入の完了または失敗、計画スコープ内の新証拠が前提を崩した場合、共通契約変更、リンク欠落・重複の検出。計画キーと受入証拠が有効でスコープ内に差分がなければ全体を再分析しない。
+
+## 全体構造と現在地
+
+|実際の経路/責務|コード・契約|実装/受入/運転の状態|証拠と観測日|残る原因|
+|---|---|---|---|---|
+|MCP filesystem server 実装|`mcp_filesystem/` `run_server.py`|実装済み（README記載の機能群、pytest suite `tests/` 存在）|`tests/` 9ファイル @2026-12-11|—|
+|品質ゲート|`Makefile` (`make test`/`make lint`)、`.pre-commit-config.yaml`|実装済み・最新の全pass証拠なし|Makefile @2026-12-11|test baseline未確立 → READY-001で検証|
+|自律改善ループ|`LOOP.md`（spec v4）|運用中|LOOP.md @2026-12-11|—|
+|配達経路|TAS harness（dispatch→実行→commit→PR/CI→merge）|運用中（PR #3, #4 が2026-12-10に着地）|git log @2026-12-11|—|
+
+## 以前の計画から変える判断
+
+|以前の前提・順序|最新の事実|維持/変更/後回し/終了|理由・影響先|
+|---|---|---|---|
+|計画正本なし（GOAL→MILESTONES のみ、OI-20261210-228で導入）|dot-milestone-loop 適用により Plan ID→Work ID→GOAL→DOT の全経路接続が要求された|変更|本書を計画ノード正本として新設。GOAL/MILESTONESの既存ID・文言は再利用|
+
+古い成功・失敗はその候補/条件の記録として保持する。現在の仕様・実績へ付け替えない。
+
+## 到達状態から逆算した段階
+
+|段階|利用者が得る成果|必要な証拠|未達原因・依存|次の実行波に進む条件|
+|---|---|---|---|---|
+|MS-001 検証済みbaseline|`make test` の全passが記録され、改善の起点が固定される|`make test` exit 0・全pass出力（失敗時は最小修正commit + `make lint` pass）|なし（ready）|READY-001 done後、LOOP候補順の次の1件をWork化|
+|MS-002 候補順の継続改善|LOOP候補（test失敗→TODO/FIXME→docs不整合）を最小変更で消化|各改善commit + `make test` 緑|MS-001完了|READY-001 done|
+|MS-003 安定運転|自律loopが中断なしに循環する|複数runのdone記録|MS-002の継続|詳細は入力確定時に分割|
+
+現在の実行波は [MILESTONES.md](MILESTONES.md) に約30分単位で定義する。
+遠い段階の実装詳細は、入力・必要性が確定した時に分割する。
+目的・保護条件以外の計画を変えるときは理由、影響する依存、再検証範囲を残す。
+
+<!-- END: GENERATED -->
+<!-- BEGIN: HUMAN -->
+<!-- END: HUMAN -->
