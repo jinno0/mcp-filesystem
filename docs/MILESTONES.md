@@ -2,7 +2,7 @@
 
 [次の一手](GOAL.md) · 実行ループ: [LOOP.md](../LOOP.md) · 運用規約: [AGENTS.md](../AGENTS.md)
 
-計画基準: 2026-12-11 / 707c0679033451d54e8e2c3491ff2fdfaa41d8cd。
+計画基準: 2026-12-13 / b67bf889da1ea3f2eb2638b10fba83f6419cc4bf。
 長期方針: [PLAN.md](PLAN.md)（Plan ID: PLAN-001-loop-health）。専任ワーカー指示書: [DOT.md](DOT.md)。
 状態はこの基準時点の観測であり、実行時にmain/PR/runから再確認する。
 
@@ -30,6 +30,8 @@ canonical planが適用されるWorkカードの `Plan Ref` はこの表のPlan 
 Status: ready
 Task: Run `make test` at the repository root to establish the verified test baseline; following the LOOP.md candidate order, fix the first failing test with a minimal change, or record the all-pass baseline if no test fails.
 Acceptance: `make test` output at the work commit shows all tests passed with exit 0; if a fix was required, the fixing commit also passes `make lint` and is committed per the AGENTS.md commit rules.
+
+### READY-001-loop-baseline 補足
 
 - **主旨**: `make test` の検証済みbaselineを固定し、以後のLOOP改善を差分判定可能にする。
 - **Plan Ref**: PLAN-001-loop-health
