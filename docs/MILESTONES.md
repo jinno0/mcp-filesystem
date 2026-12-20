@@ -2,17 +2,17 @@
 
 [次の一手](GOAL.md) · 実行ループ: [LOOP.md](../LOOP.md) · 運用規約: [AGENTS.md](../AGENTS.md)
 
-計画基準: 2026-12-13 / b67bf889da1ea3f2eb2638b10fba83f6419cc4bf。
-長期方針: [PLAN.md](PLAN.md)（Plan ID: PLAN-001-loop-health）。専任ワーカー指示書: [DOT.md](DOT.md)。
+計画基準: 2026-12-20 / c9b439b496ef10dded1e04c1c3abd5ca3d459569。
+長期方針: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)（Plan ID: PLAN-001-loop-health）。短期計画: [ORDER.md](../ORDER.md)。専任ワーカー指示書: [DOT.md](DOT.md)。
 状態はこの基準時点の観測であり、実行時にmain/PR/runから再確認する。
 
 ## Plan ID と Work ID
 
 |Plan ID|計画ノード|Work IDs|
 |---|---|---|
-|PLAN-001-loop-health|[PLAN.md](PLAN.md) 現行実行波（`make test` 緑の維持と候補順の最小改善）|READY-001-loop-baseline|
+|PLAN-001-loop-health|[GOAL_LONG_TERM.md](GOAL_LONG_TERM.md) 現行実行波（`make test` 緑の維持と候補順の最小改善）|READY-001-loop-baseline|
 
-canonical planが適用されるWorkカードの `Plan Ref` はこの表のPlan IDを一つだけ指す。該当する計画がないWorkは `Plan Ref: none (<理由>)` とする。事業ゴールの内容やIDはPLAN側に置き、ここでは計画ノードへの参照だけを保持する。
+canonical planが適用されるWorkカードの `Plan Ref` はこの表のPlan IDを一つだけ指す。該当する計画がないWorkは `Plan Ref: none (<理由>)` とする。事業ゴールの内容やIDはGOAL_LONG_TERM側に置き、ここでは計画ノードへの参照だけを保持する。
 
 ## マイルストーン
 
@@ -48,6 +48,6 @@ Acceptance: `make test` output at the work commit shows all tests passed with ex
 ## 完了と再計画
 
 - 1WPは1振る舞い・1課題・1境界。pending/ready/in_progress/waiting/done/not_neededを区別する。doneにはACと必要な配達ゲートが要る。
-- 現在の実行波の終了条件: READY-001-loop-baseline がdone/not_neededで確定した時点。完了時はPLAN.mdの段階表に従い、LOOP候補順の次の1件をWork化してreadyにし、GOALのNext ActionをそのWork IDへ移す。
+- 現在の実行波の終了条件: READY-001-loop-baseline がdone/not_neededで確定した時点。完了時はGOAL_LONG_TERM.mdの段階表に従い、LOOP候補順の次の1件をWork化してreadyにし、GOALのNext ActionをそのWork IDへ移す。
 - runtime進捗とraw証拠はrunの結果報告とcommit/PR記録に置く。新しい台帳は作らない。
 - 追加修正片は親WPに束縛し、目的・成果・AC・依存を保つ。無関係なbacklogを増やさない。

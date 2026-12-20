@@ -11,7 +11,7 @@
 
 - 対象WP/実行波: MS-001-verified-baseline（READY-001-loop-baseline）。必要な修正・結果回収片は親WPに束縛する。
 - 目的・資源・保護制約: LOOP.md の候補順・最小変更（1 run = 1改善、目安15〜30分）・禁止事項（deploy・リリース・対外送信は実行禁止）。目的変更・権限追加は推測しない。
-- 規約・契約・仕様: [LOOP.md](../LOOP.md)、[AGENTS.md](../AGENTS.md)、[GOAL.md](GOAL.md)、[MILESTONES.md](MILESTONES.md)、[PLAN.md](PLAN.md)。
+- 規約・契約・仕様: [LOOP.md](../LOOP.md)、[AGENTS.md](../AGENTS.md)、[GOAL.md](GOAL.md)、[MILESTONES.md](MILESTONES.md)、[GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)、[ORDER.md](../ORDER.md)。
 - 実行/commit/PR/merge等の許可範囲と出典: LOOP.md が許可する範囲（候補1件の最小変更・`make test` 検証・commit 1件。pushは行わず、chain完了後の自動反映はharnessが行う）。commit規約はAGENTS.md §1/§5（path隔離add・Conventional Commits）。
   既に包括承認された操作を繰り返し確認しない。未承認の外部操作・人間専決・停止命令は上書きしない。
 - 配達経路と必要gate: TAS harness がdispatch→実行→commit確認→push→PR/CI→mergeを担う。ワーカーは検証済みのcommitまでを成果とし、merge・直接pushは行わない。
