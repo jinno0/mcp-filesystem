@@ -10,7 +10,7 @@
 ## 共通運用標準への接続
 
 - 共通運用の仕組みへの接続: 本リポのAI作業入口は tas-repository-standard の標準カタログ `registry/standards.yaml` に従い、標準の維持・適用は `repository-standard-maintenance` skill が担います。共有ルールを本リポへ複製せず、機構へのリンクを維持してください。接続状態は tas-repository-standard の `tools/check_agents_wiring.py` で検証します（exit 0 = wired）。
-- ローカルの正本: 実行ループは [LOOP.md](LOOP.md)、検証ゲートは §3 を参照してください。
+- ローカルの正本: 実行ループは [LOOP.md](LOOP.md)、検証ゲートは §3 を参照してください。計画の正本は [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)（長期）と [ORDER.md](ORDER.md)（短期）。
 
 ---
 

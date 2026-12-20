@@ -21,6 +21,7 @@ Model Context Protocol 経由で、明示されたディレクトリ内に限定
 |---|---|
 |現在の目標・次の一手|[GOAL.md](docs/GOAL.md)|
 |作業カード・worker指示書|[MILESTONES.md](docs/MILESTONES.md)、[DOT.md](docs/DOT.md)|
-|長期方針・計画ノード|[PLAN.md](docs/PLAN.md)|
+|長期方針・計画ノード|[GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)|
+|短期計画|[ORDER.md](ORDER.md)|
 |実行ループ|[LOOP.md](LOOP.md)|
 |運用規約|[AGENTS.md](AGENTS.md)|
