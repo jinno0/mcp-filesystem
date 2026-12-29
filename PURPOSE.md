@@ -6,7 +6,7 @@ Model Context Protocol 経由で、明示されたディレクトリ内に限定
 
 ## 大目標・成功条件
 
-- `make test` の緑を維持しながら、[LOOP.md](LOOP.md) の候補順に従って最小の改善を積み上げる。
+- `make test` の緑を維持しながら、[LOOP.md](LOOP.md) の実行手順に従って最小の改善を積み上げる。
 - 変更は最小差分とし、検証済みの作業単位で commit・PR 経路へ渡す。
 
 ## 非目標
