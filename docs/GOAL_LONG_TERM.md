@@ -2,15 +2,15 @@
 
 <!-- BEGIN: GENERATED -->
 
-計画確認日: 2026-12-20。基準: jinno0/mcp-filesystem @ c9b439b496ef10dded1e04c1c3abd5ca3d459569。
+計画確認日: 2026-12-30。基準: jinno0/mcp-filesystem @ 28696571ed882717cf2925d7fc6944fd493390ef。
 文書の役割: このリポジトリの長期計画正本（canonical long-term plan）。短期計画は [ORDER.md](../ORDER.md)、実行内容と受入条件は [MILESTONES.md](MILESTONES.md)、次の一手は [GOAL.md](GOAL.md)、専任ワーカー指示は [DOT.md](DOT.md) が持つ。目的は [README.md](../README.md) と [PURPOSE.md](../PURPOSE.md)、実行ループは [LOOP.md](../LOOP.md)、運用規約は [AGENTS.md](../AGENTS.md)。
 
 ## 目的と変更してはいけない条件
 
 - 目的: MCP Filesystem Server の継続的な品質維持・改善（README.md および GOAL.md の Active Goal）。
-- 最終的な成果と判定範囲: LOOP.md の自律改善ループを健全に回し、`make test` の緑を維持しながら候補順に最小の改善を積み上げる。
-- 保護制約・資源・権限: LOOP.md の候補順・最小変更・禁止事項（deploy・リリース・対外送信は実行禁止）、AGENTS.md の検証・commit 規約。権限の追加は行わない。
-- 他担当/外部システムとの責務境界: TAS harness が dispatch・worktree 管理・push 後の PR 着地を担う。事業ゴール/活動の選択は上流の正本（BGE/Task Packet）が所有し、本書は再選択・変更しない。
+- 最終的な成果と判定範囲: LOOP.md の自律改善ループを健全に回し、`make test` の緑を維持しながら LOOP.md の実行手順に従う最小改善を積み上げる。
+- 保護制約・資源・権限: LOOP.md の実行手順・最小変更・禁止事項（無権限のdeploy・リリース・対外送信を含む）、AGENTS.md の検証・commit 規約。権限の追加は行わない。
+- 他担当/外部システムとの責務境界: TAS harness が dispatch・worktree 管理・着地を担い、worker は LOOP.md の設定済みTAS routeに従って公開・handoffする。事業ゴール/活動の選択は上流の正本（BGE/Task Packet）が所有し、本書は再選択・変更しない。
 
 ## 事業ゴールと計画IDの対応
 
@@ -29,8 +29,8 @@ Plan IDはリポ内で一意に発行し、文言・commit・再試行で変更�
 |---|---|---|---|---|
 |MCP filesystem server 実装|`mcp_filesystem/` `run_server.py`|実装済み（README記載の機能群、pytest suite `tests/` 存在）|`tests/` 9ファイル @2026-12-20|—|
 |品質ゲート|`Makefile` (`make test`/`make lint`)、`.pre-commit-config.yaml`|実装済み・最新の全pass証拠なし|Makefile @2026-12-20|test baseline未確立 → READY-001で検証|
-|自律改善ループ|`LOOP.md`（spec v4）|運用中|LOOP.md @2026-12-20|—|
-|配達経路|TAS harness（dispatch→実行→commit→PR/CI→merge）|運用中（PR #5〜#9 が2026-12-11〜15に着地）|git log @2026-12-20|—|
+|自律改善ループ|`LOOP.md`（spec v5）|運用中|LOOP.md @2026-12-30|—|
+|配達経路|設定済みTAS route（dispatch→実行→commit→topic branch push/PR→CI→merge）|運用中（PR #5〜#9 が2026-12-11〜15に着地）|git log @2026-12-30|—|
 
 ## 以前の計画から変える判断
 
@@ -45,8 +45,8 @@ Plan IDはリポ内で一意に発行し、文言・commit・再試行で変更�
 
 |段階|利用者が得る成果|必要な証拠|未達原因・依存|次の実行波に進む条件|
 |---|---|---|---|---|
-|MS-001 検証済みbaseline|`make test` の全passが記録され、改善の起点が固定される|`make test` exit 0・全pass出力（失敗時は最小修正commit + `make lint` pass）|なし（ready）|READY-001 done後、LOOP候補順の次の1件をWork化|
-|MS-002 候補順の継続改善|LOOP候補（test失敗→TODO/FIXME→docs不整合）を最小変更で消化|各改善commit + `make test` 緑|MS-001完了|READY-001 done|
+|MS-001 検証済みbaseline|`make test` の全passが記録され、改善の起点が固定される|`make test` exit 0・全pass出力（失敗時は最小修正commit + `make lint` pass）|なし（ready）|READY-001 done後、LOOP.mdの実行手順で選んだ次の1件をWork化|
+|MS-002 継続改善|LOOP.mdの実行手順で選んだ改善を最小変更で消化|各改善commit + `make test` 緑|MS-001完了|READY-001 done|
 |MS-003 安定運転|自律loopが中断なしに循環する|複数runのdone記録|MS-002の継続|詳細は入力確定時に分割|
 
 現在の実行波は [MILESTONES.md](MILESTONES.md) に約30分単位で定義し、順序・制約の短期計画は [ORDER.md](../ORDER.md) が持つ。
